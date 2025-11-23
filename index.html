@@ -1,0 +1,136 @@
+<!-- index.html -->
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Job Application / Contact Form</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="card">
+    <section>
+      <div class="brand">
+        <div class="logo">JA</div>
+        <div>
+          <h1>Job Application / Contact</h1>
+          <p class="lead">Send your details — we'll reach out if there's a fit.</p>
+        </div>
+      </div>
+
+      <form id="contactForm" novalidate>
+        <div class="field">
+          <label for="name">Name</label>
+          <input type="text" id="name" name="name" placeholder="Your full name" required>
+          <div class="error" id="nameError"></div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required>
+            <div class="error" id="emailError"></div>
+          </div>
+
+          <div class="field">
+            <label for="phone">Phone</label>
+            <input type="tel" id="phone" name="phone" placeholder="+91 98765 43210" required>
+            <div class="error" id="phoneError"></div>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" placeholder="Brief message / cover note" required></textarea>
+          <div class="error" id="messageError"></div>
+        </div>
+
+        <div style="display:flex; gap:12px; align-items:center; margin-top:8px;">
+          <button type="submit" class="btn">Send Application</button>
+          <div id="formFeedback" aria-live="polite"></div>
+        </div>
+      </form>
+    </section>
+
+    <aside class="sidebar">
+      <h3>Tips</h3>
+      <ul>
+        <li>Use a professional email.</li>
+        <li>Include one short sentence about why you're a fit.</li>
+        <li>Phone should contain country code if outside local region.</li>
+      </ul>
+    </aside>
+  </main>
+
+  <script>
+    // Basic validation script
+    (function(){
+      const form = document.getElementById('contactForm');
+      const name = document.getElementById('name');
+      const email = document.getElementById('email');
+      const phone = document.getElementById('phone');
+      const message = document.getElementById('message');
+
+      const nameError = document.getElementById('nameError');
+      const emailError = document.getElementById('emailError');
+      const phoneError = document.getElementById('phoneError');
+      const messageError = document.getElementById('messageError');
+      const feedback = document.getElementById('formFeedback');
+
+      function resetErrors(){
+        [nameError,emailError,phoneError,messageError].forEach(el => el.textContent = '');
+        feedback.textContent = '';
+        feedback.className = '';
+      }
+
+      function validEmail(e){
+        // simple regex for demonstration (not RFC-perfect)
+        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(e);
+      }
+
+      function validPhone(p){
+        // allow digits, spaces, +, -, parentheses; require 7-15 digits total
+        const digits = p.replace(/[^0-9]/g,'');
+        return digits.length >= 7 && digits.length <= 15;
+      }
+
+      form.addEventListener('submit', function(ev){
+        ev.preventDefault();
+        resetErrors();
+        let ok = true;
+
+        if (!name.value.trim()){
+          nameError.textContent = 'Name is required.'; ok = false;
+        }
+        if (!email.value.trim()){
+          emailError.textContent = 'Email is required.'; ok = false;
+        } else if (!validEmail(email.value.trim())){
+          emailError.textContent = 'Please enter a valid email address.'; ok = false;
+        }
+        if (!phone.value.trim()){
+          phoneError.textContent = 'Phone is required.'; ok = false;
+        } else if (!validPhone(phone.value.trim())){
+          phoneError.textContent = 'Please enter a valid phone number (7–15 digits).'; ok = false;
+        }
+        if (!message.value.trim()){
+          messageError.textContent = 'Message cannot be empty.'; ok = false;
+        } else if (message.value.trim().length < 10){
+          messageError.textContent = 'Message should be at least 10 characters.'; ok = false;
+        }
+
+        if (!ok){
+          feedback.textContent = 'Please fix the errors above.';
+          feedback.className = 'error';
+          return;
+        }
+
+        // Simulate success (replace with real submission logic)
+        feedback.textContent = 'Application sent — thank you!';
+        feedback.className = 'success';
+        form.reset();
+      });
+    })();
+  </script>
+
+</body>
+</html>
